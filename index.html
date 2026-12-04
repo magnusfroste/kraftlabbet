@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kraftlabbet – krafter, tryck och energi</title>
+  <meta name="description" content="Fysikutmaning i mekanik för dig som vill mer: krafter och Newtons lagar, hävstänger och vridmoment, tryck, friktion och bromssträcka, arbete och energi. Förutsäg först – testa sedan i en levande modell.">
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-04">
+  <meta name="theme-color" content="#1d4e6b">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <section class="screen" id="home">
+      <h1>Kraftlabbet</h1>
+      <p class="lead">Mekanik för dig som vill mer än att sätta in i formler. <b>Förutsäg först</b> – testa sedan i en levande modell. Gäller det alltid? Och varför?</p>
+      <div class="stations">
+        <button class="station" data-go="kraft" type="button"><span class="glyph" aria-hidden="true">F→</span><b>Kraftpilar</b><small>resulterande kraft och Newtons lagar</small><em id="lvl-kraft"></em><i id="star-kraft"></i></button>
+        <button class="station" data-go="havst" type="button"><span class="glyph" aria-hidden="true">⚖</span><b>Hävstången</b><small>vridmoment – utmaning: flera sätt att balansera</small><em id="lvl-havst"></em><i id="star-havst"></i></button>
+        <button class="station" data-go="tryck" type="button"><span class="glyph" aria-hidden="true">p = F/A</span><b>Tryck</b><small>i snön, i domkraften och under vatten</small><em id="lvl-tryck"></em><i id="star-tryck"></i></button>
+        <button class="station" data-go="frik" type="button"><span class="glyph" aria-hidden="true">μ</span><b>Friktion</b><small>vilofriktion, glidfriktion och bromssträcka</small><em id="lvl-frik"></em><i id="star-frik"></i></button>
+        <button class="station" data-go="energi" type="button"><span class="glyph" aria-hidden="true">E</span><b>Energibacken</b><small>arbete, lägesenergi och rörelseenergi</small><em id="lvl-energi"></em><i id="star-energi"></i></button>
+        <button class="station" data-go="quiz" type="button"><span class="glyph" aria-hidden="true">Σ</span><b>Blandat prov</b><small>åtta frågor – fällorna förklaras</small><em id="lvl-quiz"></em><i id="star-quiz"></i></button>
+      </div>
+      <p class="note">Varje station börjar på nivå 1 (åk 7–8) och klättrar till nivå 2 (åk 9) och <b>Kluring</b>. Ledtrådar finns i tre steg – löser du utan ledtråd får du en extra stjärna. Inga klockor. Appen räknar med g ≈ 10 N/kg.</p>
+      <div class="row"><button class="secondary" type="button" data-go="info">För läraren</button></div>
+      <p class="fine">Gratis, utan konto och utan reklam. Ingenting om dig lämnar enheten.</p>
+    </section>
+
+    <!-- Station 1: forces on a crate -->
+    <section class="screen" id="kraft" hidden>
+      <h2>Kraftpilar <span class="count" id="kraft-count"></span></h2>
+      <div class="intro" id="kraft-intro">
+        <p class="task"><b>En idé:</b> det är den <i>resulterande</i> kraften som ändrar en rörelse – inte den som håller den igång. Lådan står på hjul, så vi bortser från friktionen. Dra i reglagen och tryck på <b>Släpp</b>.</p>
+        <div id="kraft-model"></div>
+        <div id="kraft-predict"></div>
+        <div class="card example"><p class="lbl-top">Exempel</p><p>120 N åt höger och 40 N åt vänster på en låda på 20 kg. Resulterande kraft: 120 − 40 = <b>80 N åt höger</b>. Newtons andra lag: a = F/m = 80/20 = <b>4 m/s²</b> – farten ökar med 4 m/s varje sekund.</p></div>
+        <button class="primary" type="button" id="kraft-go">Starta utmaningen</button>
+      </div>
+      <div class="play" id="kraft-play" hidden></div>
+      <div id="kraft-result"></div>
+    </section>
+
+    <!-- Station 2: the lever -->
+    <section class="screen" id="havst" hidden>
+      <h2>Hävstången <span class="count" id="havst-count"></span></h2>
+      <div class="intro" id="havst-intro">
+        <p class="task"><b>En idé:</b> hur mycket en kraft vrider beror på kraften <i>och</i> armen: vridmoment = kraft · arm (N·m). Dra ut vikter på gungbrädan – eller tryck på en vikt och sedan på en plats.</p>
+        <div id="havst-model"></div>
+        <div id="havst-predict"></div>
+        <div class="card example"><p class="lbl-top">Exempel</p><p>20 kg 1,5 m till vänster vrider 200 N · 1,5 m = <b>300 N·m</b>. Höger sida behöver också 300 N·m: 10 kg på 3 m – för långt ut här – eller 20 kg på 1,5 m, eller 10 kg på 2 m + 10 kg på 1 m. <b>Flera vägar fungerar</b> – det är utmaningen i den här stationen.</p></div>
+        <button class="primary" type="button" id="havst-go">Starta utmaningen</button>
+      </div>
+      <div class="play" id="havst-play" hidden></div>
+      <div id="havst-result"></div>
+    </section>
+
+    <!-- Station 3: pressure -->
+    <section class="screen" id="tryck" hidden>
+      <h2>Tryck <span class="count" id="tryck-count"></span></h2>
+      <div class="intro" id="tryck-intro">
+        <p class="task"><b>En idé:</b> tryck är kraft per yta, p = F/A. Samma kraft på en liten yta ger stort tryck. Byt skor, ändra massan – och dyk.</p>
+        <div id="tryck-model"></div>
+        <div id="tryck-predict"></div>
+        <div class="card example"><p class="lbl-top">Exempel</p><p>60 kg i kängor: F = 60 · 10 = 600 N. A = 2 · 200 cm² = 400 cm² = <b>0,04 m²</b> (1 m² = 10 000 cm²). p = 600 / 0,04 = 15 000 Pa = <b>15 kPa</b>. Fällan: 600/400 = 1,5 – det är N per cm², inte Pa.</p></div>
+        <button class="primary" type="button" id="tryck-go">Starta utmaningen</button>
+      </div>
+      <div class="play" id="tryck-play" hidden></div>
+      <div id="tryck-result"></div>
+    </section>
+
+    <!-- Station 4: friction and braking distance -->
+    <section class="screen" id="frik" hidden>
+      <h2>Friktion <span class="count" id="frik-count"></span></h2>
+      <div class="intro" id="frik-intro">
+        <p class="task"><b>En idé:</b> friktionen beror på materialen och på hur hårt ytorna pressas ihop: F = μ · N. Öka draget långsamt – när släpper lådan? Byt sedan till bromssträckan.</p>
+        <div id="frik-model"></div>
+        <div id="frik-predict"></div>
+        <div class="card example"><p class="lbl-top">Exempel</p><p>En låda på 10 kg på trä: N = 100 N. Den börjar glida först när draget är över 0,5 · 100 = <b>50 N</b>, men när den glider räcker 0,3 · 100 = <b>30 N</b> för konstant fart. Därför är det tyngst att få igång något. (Talen μ i modellen är ungefärliga.)</p></div>
+        <button class="primary" type="button" id="frik-go">Starta utmaningen</button>
+      </div>
+      <div class="play" id="frik-play" hidden></div>
+      <div id="frik-result"></div>
+    </section>
+
+    <!-- Station 5: work and energy -->
+    <section class="screen" id="energi" hidden>
+      <h2>Energibacken <span class="count" id="energi-count"></span></h2>
+      <div class="intro" id="energi-intro">
+        <p class="task"><b>En idé:</b> energi försvinner aldrig – den byter form. Släpp vagnen och följ staplarna: lägesenergi, rörelseenergi och värme.</p>
+        <div id="energi-model"></div>
+        <div id="energi-predict"></div>
+        <div class="card example"><p class="lbl-top">Exempel</p><p>En vagn på 100 kg från 5 m: Ep = mgh = 100 · 10 · 5 = <b>5 000 J</b>. I botten (utan friktion) är allt rörelseenergi: mv²/2 = 5 000 ger v² = 100 och <b>v = 10 m/s</b>. Massan tar ut sig själv: v = √(2gh).</p></div>
+        <button class="primary" type="button" id="energi-go">Starta utmaningen</button>
+      </div>
+      <div class="play" id="energi-play" hidden></div>
+      <div id="energi-result"></div>
+    </section>
+
+    <!-- The mixed test -->
+    <section class="screen" id="quiz" hidden>
+      <h2>Blandat prov <span class="count" id="quiz-count"></span></h2>
+      <div class="intro" id="quiz-intro" hidden></div>
+      <div class="play" id="quiz-play" hidden></div>
+      <div id="quiz-result"></div>
+    </section>
+
+    <!-- For the teacher -->
+    <section class="screen" id="info" hidden>
+      <h2>För läraren</h2>
+      <div class="card info">
+        <p>Kraftlabbet är en utmaning i mekanik för de elever i åk 7–9 som tycker att vanliga uppgifter är för lätta. Varje station har en levande modell där eleven först förutsäger och sedan testar, ett genomgånget exempel och en omgång på sex uppgifter som klättrar från åk 7–8 till gymnasiesmak.</p>
+        <h3>Det här tränar appen (Lgr22, fysik 7–9)</h3>
+        <ul>
+          <li><b>FY.7-9.1.9</b> Krafter, rörelser och rörelseförändringar samt hur kunskaper om detta kan användas, till exempel i frågor om trafiksäkerhet.</li>
+          <li><b>FY.7-9.1.2</b> Partikelmodell av materiens egenskaper samt fasövergångar, tryck, volym, densitet och temperatur.</li>
+          <li><b>FY.7-9.1.4</b> Energins flöde och oförstörbarhet samt olika energislags kvalitet. Olika typer av energikällor samt deras för- och nackdelar för samhället och miljön.</li>
+          <li><b>FY.7-9.1.10</b> Några instrument för att mäta fysikaliska storheter, till exempel kraft och ström. Användning av mätvärden i enkla beräkningar, till exempel beräkningar av densitet och hastighet.</li>
+        </ul>
+        <h3>Så kan du använda den på en lektion</h3>
+        <ul>
+          <li>Visa en modell för klassen och ställ förutsägelsefrågan först: låt alla rösta och motivera – testa sedan i modellen.</li>
+          <li>Låt de elever som är klara tidigt ta en station i taget (3–5 minuter) och förklara ett ”varför” med egna ord.</li>
+          <li>Avsluta med bromssträckan: ”Vad betyder 10 km/h för mycket utanför en skola?” – räkna och diskutera.</li>
+        </ul>
+        <h3>Nivåer, stjärnor och ”klar”</h3>
+        <p>Nivå 1 motsvarar åk 7–8, nivå 2 åk 9 och Kluring en smak av gymnasiet (till exempel hissen, bromssträckan som v²/(2μg) och energiförluster). Två rätt i rad på första försöket ger en nivå upp, en uppgift som missas två gånger ger en nivå ner och kommer tillbaka senare i omgången. Rätt på första försöket ger en stjärna, utan ledtråd en till. En station är klar efter fyra rätt i rad på första försöket.</p>
+        <p>Appen räknar med g ≈ 10 N/kg (egentligen 9,8 N/kg). Friktionstalen i modellerna är ungefärliga och bromssträckan räknas med en förenklad modell och reaktionstiden 1 s.</p>
+        <p class="fine">Ingen inloggning, ingen reklam. Stjärnor, nivåer och ljudval sparas bara på enheten.</p>
+      </div>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="lib.js"></script>
+  <script src="kraft.js"></script>
+  <script src="havst.js"></script>
+  <script src="tryck.js"></script>
+  <script src="frik.js"></script>
+  <script src="energi.js"></script>
+  <script src="quiz.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
